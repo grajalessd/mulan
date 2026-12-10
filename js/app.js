@@ -151,7 +151,7 @@ function startMusic() {
   if (!musicOn || musicStarted) return;
   musicStarted = true; audioInit(); actx && actx.resume();
   if (!gain) song.volume = 0;
-  song.play().catch(() => {}); fadeTo(.7, 5);
+  song.play().catch(() => {}); fadeTo(.7, 2.5);
 }
 function setMusic(on) {
   musicOn = on; musicBtn.setAttribute('aria-pressed', on); $('#musicState').textContent = on ? 'sí' : 'no';
@@ -251,9 +251,8 @@ async function intro() {
 }
 function enterApp(withMusic) {
   if (withMusic) {
-    audioInit(); actx && actx.resume();
-    const pr = song.play(); if (pr) pr.then(() => { if (!musicStarted) { song.pause(); song.currentTime = 0; } }).catch(() => {});
-    setMusic(true);
+    musicOn = true; musicBtn.setAttribute('aria-pressed', true); $('#musicState').textContent = 'sí';
+    startMusic();
   }
   askGyro();
   ui.classList.remove('intro');
