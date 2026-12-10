@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120C0B">
+<title>Para Ana Sofía</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Hanken+Grotesk:wght@300..600&family=Ms+Madi&display=swap">
+<link rel="preload" as="image" href="assets/img/silueta-calle.webp">
+<link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+<div id="app">
+  <div class="glow" aria-hidden="true"></div>
+
+  <main id="stage">
+
+    <!-- 0 · Entrada -->
+    <section class="st st-intro is-on" data-name="Para ti" aria-label="Entrada">
+      <div class="intro">
+        <canvas class="word" id="introWord" aria-label="Ana Sofía" role="img"></canvas>
+        <p class="intro-line" data-in>Esto es para ti.</p>
+        <div class="intro-go" data-in>
+          <button class="btn btn-red" id="enterMusic">Entrar con música</button>
+          <button class="btn btn-ghost" id="enterQuiet">En silencio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1 · Portada -->
+    <section class="st st-cover" data-name="Portada" aria-label="Portada">
+      <div class="cover" id="cover">
+        <header class="mast" data-in>
+          <span>Edición única</span>
+          <strong>Mulan</strong>
+          <span>1 de 1</span>
+        </header>
+        <h1 class="cover-name" id="coverName"><span>Ana</span><span>Sofía</span></h1>
+        <img class="cover-sil" id="coverSil" src="assets/img/silueta-calle.webp" alt="Ana Sofía" width="720" height="1405">
+        <div class="heads">
+          <p class="head h1" data-in><b>En junio me gustaste.</b> Hoy me encantas un poquito más cada día.</p>
+          <p class="head h2" data-in><b>Esa mirada</b> que me desarma sin decir nada.</p>
+          <p class="head h3" data-in><b>Toda tú,</b> en una sola portada.</p>
+        </div>
+        <p class="cover-foot" data-in>Hecha con cariño, solo para ti</p>
+      </div>
+    </section>
+
+    <!-- 2 · El hilo -->
+    <section class="st st-hilo" data-name="El hilo" data-noswipe aria-label="El hilo rojo">
+      <div class="hilo">
+        <p class="hilo-phrase" id="hiloPhrase" aria-live="polite"></p>
+        <canvas class="word word-mulan" id="mulanWord" aria-label="Mulan" role="img"></canvas>
+        <p class="hilo-final" id="hiloFinal">El mío siempre llega hasta ti.</p>
+        <p class="hilo-hint" id="hiloHint">Juega con el hilo mientras lees</p>
+        <button class="note" id="note" aria-label="Jala la nota para abrir la carta"><span>Para ti</span></button>
+      </div>
+      <div class="letter-wrap" id="letterWrap" role="dialog" aria-modal="true" aria-label="Carta">
+        <article class="letter" id="letter">
+          <p class="letter-to">Ana Sofía:</p>
+          <p>No sé muy bien en qué momento empezó este hilo. Solo sé que, desde que lo noté, todos mis caminos terminan llevándome a ti.</p>
+          <p>Gracias por dejarme estar cerquita, por tu paciencia conmigo y por esa forma tan tuya de hacerme sentir en casa.</p>
+          <p>Ojalá, mientras lees esto, sientas un poquito de todo lo bonito que siento cuando pienso en ti.</p>
+          <p class="letter-sign">Jerónimo</p>
+          <button class="btn btn-ghost" id="letterClose">Guardarla</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 · Razones -->
+    <section class="st st-razones" data-name="Razones" data-noswipe aria-label="Razones">
+      <div class="razones">
+        <div class="count" data-in><p class="count-t">Lo que me encanta de ti</p><p class="count-s"><span class="count-n" id="countN">1</span> de 21… y contando</p></div>
+        <div class="deck" id="deck"></div>
+        <p class="deck-hint" id="deckHint" data-in>Lanza la carta con el dedo</p>
+      </div>
+    </section>
+
+    <!-- 4 · Sí o no -->
+    <section class="st st-sino" data-name="Sí o no" aria-label="Preguntas">
+      <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sino" id="sino"></div>
+    </section>
+
+    <!-- 5 · Archivo -->
+    <section class="st st-archivo" data-name="Nuestro archivo" aria-label="Nuestro archivo">
+      <div class="door" id="door">
+        <div class="door-light" aria-hidden="true"></div>
+        <button class="btn btn-ghost door-btn" id="doorBtn" data-in>Entrar a nuestro archivo</button>
+      </div>
+      <div class="space" id="space" aria-label="Fotos y videos"></div>
+      <p class="space-hint" id="spaceHint">Arrastra para recorrerlo · Toca para ver</p>
+    </section>
+
+    <!-- 6 · Sin foto -->
+    <section class="st st-marcos" data-name="Sin foto aún" aria-label="Lo que aún no tiene foto">
+      <div class="marcos">
+        <h2 class="marcos-t" data-in>Lo que aún no tiene foto</h2>
+        <div class="frames" id="frames"></div>
+      </div>
+    </section>
+
+    <!-- 7 · Cierre -->
+    <section class="st st-cierre" data-name="Gracias" aria-label="Cierre">
+      <div class="cierre">
+        <div class="ring" id="ring" aria-hidden="true"></div>
+        <p class="since" data-in>Desde el 22 de octubre</p>
+        <div class="clock" data-in aria-live="off">
+          <div><b id="cD">0</b><span>días</span></div>
+          <div><b id="cH">0</b><span>horas</span></div>
+          <div><b id="cM">0</b><span>minutos</span></div>
+        </div>
+        <div class="words" id="closeWords" aria-live="polite">
+          <p class="cw" id="cwDays"></p>
+          <p class="cw">Sé que lo de ayer te dolió, y te pido perdón de corazón. Esto no borra lo que pasó ni devuelve el tiempo, pero quiero que sepas que tu corazón me importa, y que quiero cuidarlo despacito, todos los días.</p>
+          <p class="cw">Es algo muy pequeñito, pero es el detalle que te prometí: algo bonito que pudiera darle un abracito a tu corazón.</p>
+          <p class="cw cw-last">Gracias por llegar y darle color a mis días.<span class="sign">Jerónimo</span></p>
+        </div>
+        <button class="btn btn-ghost again" id="again" data-in>Volver a empezar</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="rope" aria-hidden="true"></canvas>
+
+  <div class="ui" id="ui">
+    <p class="ui-name" id="uiName">Portada</p>
+    <button class="ui-music" id="musicBtn" aria-pressed="false">Música <span id="musicState">no</span></button>
+    <nav class="ui-nav" aria-label="Recorrido">
+      <button class="ui-prev" id="prevBtn">Atrás</button>
+      <ol class="ui-knots" id="knots"></ol>
+      <button class="ui-next" id="nextBtn">Seguir</button>
+    </nav>
+  </div>
+
+  <div class="hold" id="hold" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26"/></svg></div>
+  <div class="secret" id="secret" role="dialog" aria-label="Un secreto">
+    <p>Un secreto:</p>
+    <p class="secret-t">hice cada detalle de esta página pensando en tu cara al verla.</p>
+    <button class="btn btn-ghost" id="secretClose">Cerrar</button>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Recuerdo">
+    <div class="lb-media" id="lbMedia"></div>
+    <button class="btn btn-ghost lb-close" id="lbClose">Cerrar</button>
+  </div>
+</div>
+
+<audio id="song" src="assets/media/cancion.m4a" preload="none" loop></audio>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/Observer.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
