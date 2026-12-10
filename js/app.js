@@ -386,11 +386,11 @@ $('#letterClose').addEventListener('click', closeLetter);
 
 /* ================= 3 · RAZONES ================= */
 const RZ = [
-  { t: 'Tu madurez', d: 'Me encanta cómo ves la vida: con calma y con el corazón. A tu lado todo se siente más bonito.', img: 'a-jardin', pos: '50% 30%' },
-  { t: 'Tu personalidad', d: 'Eres única, Mulan. Nunca dejes que nadie te haga sentir que tienes que ser distinta.', img: 'a-espejo', pos: '50% 22%' },
-  { t: 'Tus ojos chinitos', d: 'Cuando sonríes se te esconden un poquito, y es de lo más lindo que he visto.', img: 'a-rostro', pos: '50% 30%' },
+  { t: 'Tu madurez', d: 'Tienes un criterio y una personalidad que admiro. Hablas con tanta propiedad que me encanta escucharte.', img: 'a-jardin', pos: '50% 30%' },
+  { t: 'Tu personalidad', d: 'Eres única mi corazón. Nunca dejes que nadie te haga sentir que tienes que ser distinta.', img: 'a-espejo', pos: '50% 22%' },
+  { t: 'Tus ojos chinitos', d: 'Cuando sonríes los cierras, y eso me mata.', img: 'a-rostro', pos: '50% 30%' },
   { t: 'Tu boca', d: 'Tus palabras bonitas, tus sonrisas y tus besos. Todo lo que sale de ahí me hace bien.', img: 'a-cama1', pos: '60% 22%' },
-  { t: 'Tus cachetes', d: 'Dan ganas de apretarlos todo el día. Perdón, pero es la verdad.', img: 'r-cachetes', fx: 'cachetes' },
+  { t: 'Tus cachetes', d: 'No tengo nada serio que decir de ellos. Me encantan.', img: 'r-cachetes', fx: 'cachetes' },
   { t: 'Tu pelo liso', d: 'Largo, negro y precioso. Incluso los días en que tú dices que no.', img: 'r-pelo', fx: 'pelo' },
   { t: 'Tu disciplina', d: 'Te cuidas con tanto amor y constancia que me inspiras. Me encanta verte tan comprometida contigo.', duo: ['a-gym', 'a-desayuno'] },
   { t: 'Tu inteligencia', d: 'Podría escucharte hablar por horas. Tienes una mente bonita y me encanta perderme en ella.', img: 'a-sombrero', pos: '55% 40%' },
@@ -550,17 +550,9 @@ function unravel(el, si, no, done) {          /* el No se deshace en hilo y se a
     .to(knot, { opacity: 1, scale: 1.6, transformOrigin: 'center', duration: .3, ease: 'back.out(3)' })
     .to(si, { backgroundColor: '#D0142C', boxShadow: '0 0 30px rgba(240,38,63,.6)', duration: .5 }, '-=.1');
 }
-function renderEnd() {
-  const old = sino.firstElementChild;
-  const el = document.createElement('div'); el.className = 'q q-end';
-  el.innerHTML = '<h2>Gracias por responder con el corazón.</h2><p class="q-ans" style="opacity:1">Yo también te respondo con el mío, siempre.</p>';
-  if (old) gsap.to(old, { rotateX: 80, y: -60, autoAlpha: 0, duration: .7, ease: 'power3.in', onComplete: () => old.remove() });
-  sino.appendChild(el); if (old) gsap.set(el, { position: 'absolute', top: 0, left: 0, right: 0 });
-  gsap.fromTo(el, { rotateX: -70, y: 70, autoAlpha: 0, transformOrigin: '50% 100%' }, { rotateX: 0, y: 0, autoAlpha: 1, duration: 1, delay: .45, ease: 'power3.out', onComplete() { gsap.set(el, { clearProps: 'position,top,left,right' }); } });
-  ready();
-}
+function renderEnd() { ready(); }
 renderQ(0, true);
-S[4] = { enter() { if (qi >= QS.length) ready(); } };
+S[4] = { enter() { if (qi >= QS.length) ready(); setTimeout(() => { if (!built) buildSpace(); }, 1600); } };
 
 /* ================= 5 · NUESTRO ARCHIVO ================= */
 const ITEMS = [
@@ -583,7 +575,7 @@ function buildSpace() {
     const h = w / ratio;
     const el = document.createElement('button'); el.className = 'it'; el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.transformOrigin = '0 0';
     el.setAttribute('aria-label', v ? 'Ver video' : 'Ver foto');
-    el.innerHTML = v ? `<video muted loop playsinline preload="none" poster="${VID}${k}.jpg" data-src="${VID}${k}-p.mp4"></video><span class="tag">Video</span>` : `<img src="${IMG}t-${k}.webp" alt="" loading="lazy" decoding="async">`;
+    el.innerHTML = v ? `<video muted loop playsinline preload="none" poster="${VID}${k}.jpg" data-src="${VID}${k}-p.mp4"></video><span class="tag">Video</span>` : `<img src="${IMG}t-${k}.webp" alt="" decoding="async">`;
     const d = .58 + ((n * 37) % 23) / 23 * .6;
     its.push({ el, k, v: !!v, w, h, d, bx: c * cw + cw / 2 + ((n * 53) % 31 - 15) / 31 * cw * .4, by: r * ch + ch / 2 + ((n * 29) % 31 - 15) / 31 * ch * .4, ph: n * 1.7 });
     el.style.zIndex = Math.round(d * 100);
@@ -658,7 +650,7 @@ function closeLB() {
 $('#lbClose').addEventListener('click', closeLB);
 lb.addEventListener('click', e => { if (e.target === lb || e.target === lbMedia) closeLB(); });
 S[5] = {
-  prep() { if (!inSpace) { gsap.set(door, { autoAlpha: 1 }); gsap.set('.door-light', { scaleX: 1 }); } },
+  prep() { if (!built) buildSpace(); if (!inSpace) { gsap.set(door, { autoAlpha: 1 }); gsap.set('.door-light', { scaleX: 1 }); } },
   enter() { if (inSpace) { playPreviews(true); ready(); } },
   leave() { playPreviews(false); }
 };
